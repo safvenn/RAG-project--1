@@ -1,0 +1,6 @@
+FROM rag-project-1:latest
+COPY cloud_entry.py /app/cloud_entry.py
+RUN chown -R 1000:1000 /app/uploads /app/vectorstore
+USER 1000:1000
+ENV HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+CMD ["uvicorn", "cloud_entry:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]

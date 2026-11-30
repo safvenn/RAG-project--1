@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 import os
 from dotenv import load_dotenv
 load_dotenv()
-
+from app.routers.evalution_route import router as test_router
 from app.dependencies.reranker_services import RerankerManager
 GROQ_API_KEY = os.getenv("GROQ_API_KEY") or os.getenv("GROK_API_KEY")
 
@@ -66,6 +66,7 @@ app.add_middleware(
 # API routers: Register endpoints for file management (/file) and question-answering (/chat)
 app.include_router(file_upload_router)
 app.include_router(chat_routers)
+app.include_router(test_router)
 
 # Serve frontend: Mounts static files and serves index.html to user browsers
 if FRONTEND_DIR.exists():

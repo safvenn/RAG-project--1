@@ -9,6 +9,8 @@ wheels/
 # Virtual environments
 .venv
 .env
+.deployment/
+.deployment-tools/
 vectorstore
 uploads
 tests
